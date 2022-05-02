@@ -298,6 +298,40 @@ const Component = () => {
     <button onClick={() => setType(t => t === 'type1' ? 'type2' : 'type1')}>
       Toggle Type
     </button>
-  </>
+  </>;
+};
+```
+
+# Throttled Selectors
+
+If you have an expensive calculation or a calculation that leads to an expensive render event, you may want to wrap the calculation in a throttled selector to create a better user experience.
+
+```js
+const listCountAtom = atom(1000);
+
+const listItemsSelector = createThrottledSelector({
+  id: 'my-first-throttled-selector',
+  inputs: [listCountAtom],
+  throttle: f => _.debounce(f, 400),
+  func: (count) => {
+    return Array(count).fill(0).map((d, i) => ({ id: i }));
+  }
+});
+
+const Component = () => {
+  const [setCount] = useActions(listCountAtom);
+  const [list] = useValues(listItemsSelector);
+
+  return <>
+    <button onClick={() => setCount(Math.floor(Math.random() * 1000))}>
+      Update List Size
+    </button>
+    <p>List:</p>
+    {
+      list.map((item) => {
+        return <div key={item.id}>{item.id}</div>
+      })
+    }
+  </>;
 };
 ```
