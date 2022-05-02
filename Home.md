@@ -48,8 +48,8 @@ const Component = () => {
     <p>Mass: {m}</p>
     <p>Speed of Light: {c}</p>
     <button onClick={() => massAtom.set(m + 1)}>Increase Mass</button>
-  </div>
-}
+  </div>;
+};
 ```
 
 # Async Data Requests
@@ -89,8 +89,8 @@ const Component = () => {
     <p>Speed of Light: {c}</p>
     <p>Loading: {loading ? 'Y' : 'N'}</p>
     <button onClick={() => massAtom.set(m + 1)}>Increase Mass</button>
-  </div>
-}
+  </div>;
+};
 ```
 
 # Data Subscriptions
@@ -122,8 +122,8 @@ const Component = () => {
   const [inc] = useValues(currentIncrementVal);
   return <div>
     <p>Current Val: {inc}</p>
-  </div>
-}
+  </div>;
+};
 ```
 
 # Reusable Components
@@ -160,7 +160,7 @@ const ListItem = React.memo(() => {
   return <div>
     <p>Squared Value: ${squared}</p>
     <button onClick={() => updateVal(n => n + 1)}>Increment Value</button>
-  </div>
+  </div>;
 });
 
 const ReusableListItem = WithKey(ListItem, { 
@@ -175,7 +175,7 @@ const Component = () => {
     <ReusableListItem val={2} />
     <ReusableListItem val={3} />
   </>
-}
+};
 ```
 
 # Actions
@@ -213,7 +213,7 @@ const Component = () => {
   const [moveData] = useActions(moveDataAction);
 
   return <button onClick={() => moveData(42)}>Move Data</button>;
-}
+};
 ```
 
 # Async Actions
@@ -230,7 +230,12 @@ const formAtom = atom({ soMuchInfo: true });
 const [saveForm, loadingSelector, errorSelector] = createAsyncAction({
   id: 'my-first-async-action',
   use: { formAtom },
-  func: ({ formAtom }) => async (username) => {
+  func: ({ formAtom }, status) => async (username) => {
+
+    status.onCancel = () => {
+      console.log('A new action was fired before the previous finished');
+    };
+
     await api.save({ ...formAtom.get(), username });
   }
 });
@@ -242,6 +247,6 @@ const Component = () => {
   const [save] = useActions(saveForm);
 
   return <button onClick={() => save('humflelump').catch(console.error)}>Save Form</button>;
-}
+};
 
 ```
