@@ -1,7 +1,4 @@
-# Installation
-```
-yarn add redab
-```
+
 # Motivation
 
 ### Reusability
@@ -16,3 +13,40 @@ Async selectors are a core part of redab. They allow you subscribe to data in a 
 At less than 10kb gzipped, it is far less than other popular state management libraries. Additionally, redab's architecture is very conducive to code splitting.
 ### Dev Tools
 There is a single store which allows you to subscribe to all updates to state and other events that occur. Because the architecture, it allows for visualization the dependency graph.
+
+# Getting Started
+
+To install to package
+```
+yarn add redab
+```
+
+At redab's core, there are only two constructs - atoms and selectors. An atom stores a piece of the state of the application. A selector uses existing atoms and selectors to calculate derived state. You can subscribe to data using React hooks.
+
+```js
+import { atom, selector, useValues } from 'recoil';
+
+const massAtom = atom(10);
+
+const lightSpeedAtom = atom(3e8);
+
+const energySelector = selector({
+  inputs: [massAtom, lightSpeedAtom],
+  func: (m, c) => {
+    const E = m * c ** 2;
+    return E;
+  }
+});
+
+const Component = () => {
+  const [E, m, c] = useValues(energySelector, massAtom, lightSpeedAtom);
+  return <div>
+    <p>Energy: {E}</p>
+    <p>Mass: {m}</p>
+    <p>Speed of Light: {c}</p>
+    <button onClick={() => massAtom.set(m + 1)}>Increase Mass</button>
+  </div>
+}
+```
+
+
