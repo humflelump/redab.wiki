@@ -178,11 +178,11 @@ const Component = () => {
 }
 ```
 
-### Actions
+# Actions
 
-Frequently, a user operation consist of more than just setting the value on a single atom. It often consists of using the state of existing atoms/selector plus the passed value to set the value of multiple atoms. 
+Frequently, an effect consists of more than just setting the value on a single atom. It often consists of using the state of existing atoms/selector plus the passed value to set the value of multiple atoms. 
 
-You might ask: why don't you just get all the data you need in the component and apply the required logic in a callback function. You can and it will work but redab actions have several advantages.
+You might ask: why don't you just get all the data you need in the component and apply the required logic in a callback function - or alternatively write a normal function outside of the component. You can and it will work! But redab actions have several advantages.
 
 1. They avoid passing unnecessary state (state only used in a callback) to the component. This prevents over-rendering and generally results in easier to maintain code. 
 2. The `useActions` hook automatically injects the right key into `atom.get()`, which allows your code to become reusable without any added effort.
@@ -213,5 +213,4 @@ const Component = () => {
 
   return <button onClick={() => moveData(42)}>Move Data</button>;
 }
-
 ```
