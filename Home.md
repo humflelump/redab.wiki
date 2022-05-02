@@ -23,6 +23,8 @@ yarn add redab
 
 At redab's core, there are only two constructs - atoms and selectors. An atom stores a piece of the state of the application. A selector uses existing atoms and selectors to calculate derived state. You can subscribe to data using React hooks.
 
+### Basic Example
+
 ```js
 import { atom, selector, useValues } from 'recoil';
 
