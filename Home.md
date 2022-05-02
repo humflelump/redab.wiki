@@ -190,6 +190,7 @@ You might ask: why don't you just get all the data you need in the component and
 4. The redab store logs the action and information associated with it as a special event. This leads to better transparency.
 
 ```js
+import React from 'react';
 import { createAction, atom, useActions } from 'redab';
 
 const atom1 = atom(1);
@@ -213,4 +214,34 @@ const Component = () => {
 
   return <button onClick={() => moveData(42)}>Move Data</button>;
 }
+```
+
+# Async Actions
+
+The counterpart to regular actions are async actions. They do much the same thing but they manage async side effects. They are useful for thing like uploading data into a database.
+
+```js
+import React from 'react';
+import { createAsyncAction, atom } from 'redab';
+import api from './api';
+
+const formAtom = atom({ soMuchInfo: true });
+
+const [saveForm, loadingSelector, errorSelector] = createAsyncAction({
+  id: 'my-first-async-action',
+  use: { formAtom },
+  func: ({ formAtom }) => async (username) => {
+    await api.save({ ...formAtom.get(), username });
+  }
+});
+
+const Component = () => {
+
+  // Technically you don't need this hook if this component never becomes reusable
+  // You can just call the action directly
+  const [save] = useActions(saveForm);
+
+  return <button onClick={() => save('humflelump').catch(console.error)}>Save Form</button>;
+}
+
 ```
