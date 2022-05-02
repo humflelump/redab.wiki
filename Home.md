@@ -93,7 +93,7 @@ const Component = () => {
 
 # Data Subscriptions
 
-A unique feature of redab is how easy it makes managing subscription. It's because every node in the dependency graph knows which components are subscribed. So it can automatically open a socket on subscribe and close it on unsubscribe.
+A unique feature of redab is how easy it makes managing subscription. This is because every node in the dependency graph knows which components are subscribed. So it can automatically open a socket on subscribe and close it on unsubscribe.
 
 ```js
 import { createSubscription, useValues } from 'redab';
@@ -121,4 +121,22 @@ const Component = () => {
     <p>Current Val: {inc}</p>
   </div>
 }
+```
+
+# Reusable Components
+
+A serious issue with maintaining state outside of React is how hard it makes it to change a singleton component into a reusable component. Redab was built from the ground up with this issue in mind. Every atom can optionally store multiple versions of the data with each version associated with a key. And if each component has a key (injected via Context), they can implicitly manage their own version of state. And you can mix and match component state and global state (for example username shouldn't be global) by simply specifying on the atom if "multi" is true or false.
+
+What this looks like without React:
+
+```js
+import { atom } from 'redab';
+
+const a = atom({ data: 5, multi: true });
+console.log(a.get('key1')); // 5
+console.log(a.get('key2')); // 5
+a.set(1, 'key1');
+a.set(4, 'key2');
+console.log(a.get('key1')); // 1
+console.log(a.get('key2')); // 4
 ```
