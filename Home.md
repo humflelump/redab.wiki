@@ -75,7 +75,7 @@ const [energySelector, loadingAtom, errorAtom, forceUpdate] = createAsyncSelecto
     const E = await calculateInServerOrWebWorker(m, c);
     return E;
   },
-  throttle: f => _.throttle(f),
+  throttle: f => _.throttle(f, 500),
   onReject: (e) => window.alert(e.message),
 });
 
