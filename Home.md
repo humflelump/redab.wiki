@@ -169,7 +169,6 @@ const ReusableListItem = WithKey(ListItem, {
   },
 });
 
-
 const Component = () => {
   return <>
     <ReusableListItem val={1} />
@@ -177,5 +176,16 @@ const Component = () => {
     <ReusableListItem val={3} />
   </>
 }
-
 ```
+
+### Actions
+
+Frequently, a user operation consist of more than just setting the value on a single atom. It often consists of using the state of existing atoms/selector plus the passed value to set the value of multiple atoms. 
+
+You might ask: why don't you just get all the data you need in the component and apply the required logic in a callback function. You can and it will work but redab actions have several advantages.
+
+1. They avoid passing unnecessary state (state only used in a callback) to the component. This prevents over-rendering and generally results in easier to maintain code. 
+2. The `useActions` hook automatically injects the right key into `atom.get()`, which allows your code to become reusable without any added effort.
+3. If you set multiple atoms at once, all updates are batched behind the scenes for better performance.
+4. The redab store logs the action a information associated with as special event. This leads to better transparency.
+
