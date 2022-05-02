@@ -136,12 +136,12 @@ What this looks like without React:
 import { atom } from 'redab';
 
 const a = atom({ data: 5, multi: true });
-console.log(a.get('key1')); // 5
-console.log(a.get('key2')); // 5
+a.get('key1'); // 5
+a.get('key2'); // 5
 a.set(1, 'key1');
 a.set(4, 'key2');
-console.log(a.get('key1')); // 1
-console.log(a.get('key2')); // 4
+a.get('key1'); // 1
+a.get('key2'); // 4
 ```
 
 The hooks `useValues` and `useActions` grab the key from React Context and pass it to the atoms under the hood. All you have to do is wrap your reusable component in this Context. Here's what this looks like:
@@ -339,4 +339,27 @@ const Component = () => {
     }
   </>;
 };
+```
+
+# Grouping Atoms Together
+
+It's good practice to give every atom an "id" for logging and persistence reasons. However this can lead to a lot of boilerplate. To help with this and generally improve readability, you should usually group related atom into the same data structure.
+
+```js
+import { createMolecule } from 'redab';
+
+const slice = createMolecule({
+  key: 'userData',
+  multi: true,
+  slice: {
+    username: 'humflelump',
+    age: 42,
+    hobby: 'coding',
+  },
+});
+
+slice.username.get(); // "humflelump"
+slice.username.getId(); // "userData.username"
+slice.age.set(24);
+slice.age.get(); // 24
 ```
