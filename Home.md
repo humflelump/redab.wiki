@@ -26,7 +26,7 @@ At redab's core, there are only two constructs - atoms and selectors. An atom st
 ### Basic Example
 
 ```js
-import { atom, selector, useValues } from 'recoil';
+import { atom, selector, useValues } from 'redab';
 
 const massAtom = atom(10);
 
@@ -56,7 +56,7 @@ const Component = () => {
 Async selectors are core feature of redab. They work very similarly to regular selectors - they only recalculate when the inputs change AND there's at least one component subscribed. However they manage async function calls and have additional features like throttling/debouncing. And they return 4 things - a selector for the output, a selector for the loading state, a selector for the error state, and an action for force updating (for example if you saved new data to the database).
 
 ```js
-import { atom, createAsyncSelector, useValues } from 'recoil';
+import { atom, createAsyncSelector, useValues } from 'redab';
 import _ from 'lodash';
 
 const massAtom = atom(10);
