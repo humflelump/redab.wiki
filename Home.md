@@ -200,7 +200,7 @@ const moveDataAction = createAction({
   id: 'my-first-action',
   use: { atom1, atom2, atom3 },
   func: ({ atom1, atom2, atom3 }) => (plus) => {
-    atom2.set(atom1.get() + plus);
+    atom2.set(atom1.get()) + plus);
     atom3.set(atom1.get()) + plus;
   },
 });
