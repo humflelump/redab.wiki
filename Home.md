@@ -53,7 +53,7 @@ const Component = () => {
 
 # Async Data Requests
 
-Async selectors are core feature of redab. They work very similarly to regular selectors - they only recalculate when the inputs change AND there's at least one component subscribed. However they manage async function calls and have additional features like throttling/debouncing. And the return a selector for the output of the function, a selector for the loading state, a selector for the error state, and an action for force updating (for example if you saved new data to the database).
+Async selectors are core feature of redab. They work very similarly to regular selectors - they only recalculate when the inputs change AND there's at least one component subscribed. However they manage async function calls and have additional features like throttling/debouncing. And they return 4 things - a selector for the output, a selector for the loading state, a selector for the error state, and an action for force updating (for example if you saved new data to the database).
 
 ```js
 import { atom, createAsyncSelector, useValues } from 'recoil';
