@@ -350,7 +350,7 @@ import { createMolecule } from 'redab';
 
 const slice = createMolecule({
   key: 'userData',
-  multi: true,
+  multi: false,
   slice: {
     username: 'humflelump',
     age: 42,
