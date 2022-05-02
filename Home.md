@@ -41,7 +41,7 @@ const energySelector = selector({
   }
 });
 
-const Component = () => {
+export const Component = () => {
   const [E, m, c] = useValues(energySelector, massAtom, lightSpeedAtom);
   return <div>
     <p>Energy: {E}</p>
@@ -81,7 +81,7 @@ const [energySelector, loadingAtom, errorAtom, forceUpdate] = createAsyncSelecto
   onReject: (e) => window.alert(e.message),
 });
 
-const Component = () => {
+export const Component = () => {
   const [E, m, c, loading] = useValues(energySelector, massAtom, lightSpeedAtom, loadingAtom);
   return <div>
     <p>Energy: {E}</p>
@@ -118,7 +118,7 @@ const currentIncrementVal = createSubscription({
   }
 });
 
-const Component = () => {
+export const Component = () => {
   const [inc] = useValues(currentIncrementVal);
   return <div>
     <p>Current Val: {inc}</p>
@@ -169,7 +169,7 @@ const ReusableListItem = WithKey(ListItem, {
   },
 });
 
-const Component = () => {
+export const Component = () => {
   return <>
     <ReusableListItem val={1} />
     <ReusableListItem val={2} />
@@ -206,7 +206,7 @@ const moveDataAction = createAction({
   },
 });
 
-const Component = () => {
+export const Component = () => {
 
   // Technically you don't need this hook if this component never becomes reusable
   // You can just call the action directly
@@ -240,7 +240,7 @@ const [saveForm, loadingSelector, errorSelector] = createAsyncAction({
   }
 });
 
-const Component = () => {
+export const Component = () => {
 
   // Technically you don't need this hook if this component never becomes reusable
   // You can just call the action directly
@@ -289,7 +289,7 @@ const resultSelector = dynamicSelector((get) => {
   }
 });
 
-const Component = () => {
+export const Component = () => {
   const [setType] = useActions(algorithmType);
   const [result] = useValues(resultSelector);
 
@@ -323,7 +323,7 @@ const listItemsSelector = createThrottledSelector({
   }
 });
 
-const Component = () => {
+export const Component = () => {
   const [setCount] = useActions(listCountAtom);
   const [list] = useValues(listItemsSelector);
 
