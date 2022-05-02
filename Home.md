@@ -255,6 +255,9 @@ const Component = () => {
 A close relative of the regular selector, the dynamic selector allows for dynamic changes to the dependency graph. So a change to the value of an atom might actually unsubscribe a component from the selector because it no longer needs the result. This can be useful in situation where you want to switch between two different algorithms or data sources. The example will make it more clear. PS thank you recoil for the idea.
 
 ```js
+import React from 'react';
+import { atom, selector, dynamicSelector, useActions, useValues } from 'redab';
+
 const valueAtom = atom(100000);
 const algorithmType = atom('type1');
 
