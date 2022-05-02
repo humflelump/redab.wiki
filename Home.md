@@ -51,4 +51,42 @@ const Component = () => {
 }
 ```
 
+# Async Data Requests
 
+Async selectors are core feature of redab. They work very similarly to regular selectors - they only recalculate when the inputs change AND there's at least one component subscribed. However they manage async function calls and have additional features like throttling/debouncing. And the return a selector for the output of the function, a selector for the loading state, a selector for the error state, and an action for force updating (for example if you saved new data to the database).
+
+```js
+import { atom, createAsyncSelector, useValues } from 'recoil';
+import _ from 'lodash';
+
+const massAtom = atom(10);
+const lightSpeedAtom = atom(3e8);
+
+async function calculateInServerOrWebWorker(m: number, c: number) {
+  await new Promise(resolve => setTimeout(resolve, 1000));
+  return m * c ** 2;
+}
+
+const [energySelector, loadingAtom, errorAtom, forceUpdate] = createAsyncSelector({
+  id: 'my-first-async-selector',
+  defaultValue: null,
+  inputs: [massAtom, lightSpeedAtom],
+  func: async (m, c) => {
+    const E = await calculateInServerOrWebWorker(m, c);
+    return E;
+  },
+  throttle: f => _.throttle(f),
+  onReject: (e) => window.alert(e.message),
+});
+
+const Component = () => {
+  const [E, m, c, loading] = useValues(energySelector, massAtom, lightSpeedAtom, loadingAtom);
+  return <div>
+    <p>Energy: {E}</p>
+    <p>Mass: {m}</p>
+    <p>Speed of Light: {c}</p>
+    <p>Loading: {loading ? 'Y' : 'N'}</p>
+    <button onClick={() => massAtom.set(m + 1)}>Increase Mass</button>
+  </div>
+}
+```
