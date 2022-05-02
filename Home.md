@@ -248,5 +248,53 @@ const Component = () => {
 
   return <button onClick={() => save('humflelump').catch(console.error)}>Save Form</button>;
 };
+```
 
+# Dynamic Selectors
+
+A close relative of the regular selector, the dynamic selector allows for dynamic changes to the dependency graph. So a change to the value of an atom might actually unsubscribe a component from the selector because it no longer needs the result. This can be useful in situation where you want to switch between two different algorithms or data sources. The example will make it more clear. PS thank you recoil for the idea.
+
+```js
+const valueAtom = atom(100000);
+const algorithmType = atom('type1');
+
+const algorithm1Result = selector({
+  inputs: [valueAtom],
+  func: (n) => {
+    let sum = 0;
+    for (let i = 1; i <= n; i += 1) {
+      sum += i;
+    }
+    return sum;
+  }
+});
+
+const algorithm2Result = selector({
+  inputs: [valueAtom],
+  func: (n) => {
+    return (n + 1) * n / 2;
+  }
+});
+
+// Only the relevant algorithm will be calculated
+// This can also work for async selectors or even subscriptions!
+const resultSelector = dynamicSelector((get) => {
+  if (get(algorithmType) === 'type1') {
+    return get(algorithm1Result);
+  } else {
+    return get(algorithm2Result);
+  }
+});
+
+const Component = () => {
+  const [setType] = useActions(algorithmType);
+  const [result] = useValues(resultSelector);
+
+  return <>
+    <p>Result: {result}</p>
+    <button onClick={() => setType(t => t === 'type1' ? 'type2' : 'type1')}>
+      Toggle Type
+    </button>
+  </>
+};
 ```
