@@ -90,3 +90,35 @@ const Component = () => {
   </div>
 }
 ```
+
+# Data Subscriptions
+
+A unique feature of redab is how easy it makes managing subscription. It's because every node in the dependency graph knows which components are subscribed. So it can automatically open a socket on subscribe and close it on unsubscribe.
+
+```js
+import { createSubscription, useValues } from 'redab';
+
+const currentIncrementVal = createSubscription({
+  id: 'my-first-subscription',
+  defaultValue: 0,
+  inputs: [],
+  onSubscribe: (vals, setter) => {
+
+    // This could represent opening a websocket
+    const interval = setInterval(() => {
+      setter(n => n + 1);
+    }, 1000);
+
+    return { 
+      onUnsubscribe: () => window.clearInterval(interval), 
+    };
+  }
+});
+
+const Component = () => {
+  const [inc] = useValues(currentIncrementVal);
+  return <div>
+    <p>Current Val: {inc}</p>
+  </div>
+}
+```
