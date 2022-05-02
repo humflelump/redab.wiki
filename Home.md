@@ -26,6 +26,7 @@ At redab's core, there are only two constructs - atoms and selectors. An atom st
 ### Basic Example
 
 ```js
+import React from 'react';
 import { atom, selector, useValues } from 'redab';
 
 const massAtom = atom(10);
@@ -56,6 +57,7 @@ const Component = () => {
 Async selectors are core feature of redab. They work very similarly to regular selectors - they only recalculate when the inputs change AND there's at least one component subscribed. However they manage async function calls and have additional features like throttling/debouncing. And they return 4 things - a selector for the output, a selector for the loading state, a selector for the error state, and an action for force updating (for example if you saved new data to the database).
 
 ```js
+import React from 'react';
 import { atom, createAsyncSelector, useValues } from 'redab';
 import _ from 'lodash';
 
@@ -96,6 +98,7 @@ const Component = () => {
 A unique feature of redab is how easy it makes managing subscription. This is because every node in the dependency graph knows which components are subscribed. So it can automatically open a socket on subscribe and close it on unsubscribe.
 
 ```js
+import React from 'react';
 import { createSubscription, useValues } from 'redab';
 
 const currentIncrementVal = createSubscription({
@@ -139,4 +142,40 @@ a.set(1, 'key1');
 a.set(4, 'key2');
 console.log(a.get('key1')); // 1
 console.log(a.get('key2')); // 4
+```
+
+The hooks `useValues` and `useActions` grab the key from React Context and pass it to the atoms under the hood. All you have to do is wrap your reusable component in this Context. Here's what this looks like:
+
+```js
+import React from 'react';
+import { atom, selector, useValues, useActions } from 'redab';
+
+const currValAtom = atom({ data: 0, multi: true });
+const valSquaredSelector = selector({ inputs: [currValAtom], func: n => n ** 2 });
+
+const ListItem = React.memo(() => {
+  const [squared] = useValues(valSquaredSelector);
+  const [updateVal] = useActions(currValAtom);
+
+  return <div>
+    <p>Squared Value: ${squared}</p>
+    <button onClick={() => updateVal(n => n + 1)}>Increment Value</button>
+  </div>
+});
+
+const ReusableListItem = WithKey(ListItem, { 
+  onMount: (props, key) => {
+    currValAtom.set(props.val, key);
+  },
+});
+
+
+const Component = () => {
+  return <>
+    <ReusableListItem val={1} />
+    <ReusableListItem val={2} />
+    <ReusableListItem val={3} />
+  </>
+}
+
 ```
