@@ -307,6 +307,11 @@ const Component = () => {
 If you have an expensive calculation or a calculation that leads to an expensive render event, you may want to wrap the calculation in a throttled selector to create a better user experience.
 
 ```js
+import React from 'react';
+import _ from 'lodash';
+import { atom, createThrottledSelector, useValues, useActions } from 'redab';
+
+// Even if the user updates this rapidly, the rendering won't overload their computer.
 const listCountAtom = atom(1000);
 
 const listItemsSelector = createThrottledSelector({
