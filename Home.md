@@ -363,3 +363,20 @@ slice.username.getId(); // "userData.username"
 slice.age.set(24);
 slice.age.get(); // 24
 ```
+
+# Logging Events with Middleware
+
+Redab provides a default store that is injected into every atom. This provides a way to log or even manipulate atom change events.
+
+```js
+import { DEFAULT_STORE } from 'redab';
+
+DEFAULT_STORE.setMiddlware((next, curr, atom, key) => {
+  console.log(atom.getId(), 'changed from', curr, 'to', next);
+  return next;
+});
+```
+
+
+
+```
