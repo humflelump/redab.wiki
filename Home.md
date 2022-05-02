@@ -187,5 +187,31 @@ You might ask: why don't you just get all the data you need in the component and
 1. They avoid passing unnecessary state (state only used in a callback) to the component. This prevents over-rendering and generally results in easier to maintain code. 
 2. The `useActions` hook automatically injects the right key into `atom.get()`, which allows your code to become reusable without any added effort.
 3. If you set multiple atoms at once, all updates are batched behind the scenes for better performance.
-4. The redab store logs the action a information associated with as special event. This leads to better transparency.
+4. The redab store logs the action and information associated with it as a special event. This leads to better transparency.
 
+```js
+import { createAction, atom, useActions } from 'redab';
+
+const atom1 = atom(1);
+const atom2 = atom(2);
+const atom3 = atom(3);
+
+const moveDataAction = createAction({
+  id: 'my-first-action',
+  use: { atom1, atom2, atom3 },
+  func: ({ atom1, atom2, atom3 }) => (plus) => {
+    atom2.set(atom1.get() + plus);
+    atom3.set(atom1.get()) + plus;
+  },
+});
+
+const Component = () => {
+
+  // Technically you don't need this hook if this component never becomes reusable
+  // You can just call the action directly
+  const [moveData] = useActions(moveDataAction);
+
+  return <button onClick={() => moveData(42)}>Move Data</button>;
+}
+
+```
